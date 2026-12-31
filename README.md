@@ -97,7 +97,7 @@ docker compose -f docker/compose.yaml run --rm cpu --input resources/examples.cs
 
 В [examples.csv](resources/examples.csv) собраны 142 замера для 125 осмотров на 107 участках. Они отобраны по известному изменению размера и служат только для демонстрации. Проект секции `18-3003` отсутствует в контексте. В 11 случаях исходный замер встречается в контексте другого срока.
 
-Используется библиотека `tabpfn==10.3.0` с [весами v2.0](https://huggingface.co/Prior-Labs/TabPFN-v2-reg/blob/main/tabpfn-v2-regressor-v2_default.ckpt). Условия распространения приведены в [лицензии Prior Labs](resources/LICENSE-TabPFN.txt).
+Используется библиотека `tabpfn==10.3.0` с весами v2. Условия распространения приведены в [лицензии Prior Labs](resources/LICENSE-TabPFN.txt).
 
 ### Запуск на NVIDIA GPU
 
