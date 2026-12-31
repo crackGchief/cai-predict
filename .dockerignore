@@ -1,0 +1,7 @@
+*
+!docker/requirements.lock
+!src/*.py
+!resources/context.csv
+!resources/examples.csv
+!resources/LICENSE-TabPFN.txt
+!resources/tabpfn-v2-regressor-v2_default.ckpt

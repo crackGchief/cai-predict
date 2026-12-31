@@ -1,0 +1,35 @@
+name: tabpfn-deffects
+
+x-forecast: &forecast
+  pull_policy: never
+  network_mode: none
+  read_only: true
+  working_dir: /app
+  user: "${DEFFECTS_UID:-1000}:${DEFFECTS_GID:-1000}"
+  tmpfs:
+    - /tmp:rw,size=256m
+  volumes:
+    - type: bind
+      source: "${DEFFECTS_INPUT_DIR:-../input}"
+      target: /app/input
+      read_only: true
+    - type: bind
+      source: "${DEFFECTS_OUTPUT_DIR:-../out}"
+      target: /out
+
+services:
+  cpu:
+    <<: *forecast
+    image: ${DEFFECTS_CPU_IMAGE:-tabpfn-deffects:1.0.0-cpu}
+
+  gpu:
+    <<: *forecast
+    profiles: [gpu]
+    image: ${DEFFECTS_GPU_IMAGE:-tabpfn-deffects:1.0.0-cu126}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
